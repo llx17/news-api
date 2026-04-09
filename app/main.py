@@ -2,11 +2,14 @@ import logging
 from app.core.logging import setup_logging
 from fastapi import FastAPI, Depends
 from sqlalchemy.orm import Session
-from app.db import Base, engine, get_db
+from app.db.session import engine, get_db
+from app.db.base import Base
 from app.core.config import settings
 from app.services.crud import get_articles
 from app.schemas.article_response import ArticleResponse
 from contextlib import asynccontextmanager
+from app.models.article import Article
+
 
 setup_logging()
 logger = logging.getLogger(__name__)
@@ -23,6 +26,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
+    lifespan=lifespan,
 )
 
 @app.get("/health")
