@@ -56,35 +56,26 @@ A FastAPI-based REST API for fetching and managing news articles. The applicatio
    CELERY_RESULT_BACKEND=redis://localhost:6379/0
    ```
 
-5. **Run the application:**
-   ```bash
-   uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-   ```
+5. **Start the Redis server (Docker):**
+    ```bash
+    docker run --name my-redis -p 6379:6379 -v redis_data:/data redis redis-server --appendonly yes
+    ```
 
-   The API will be available at `http://localhost:8000`
-   - API docs: `http://localhost:8000/docs`
+6. **Run the Celery worker process:**
+    ```bash
+    celery -A app.worker worker --loglevel=info
+    ```
 
-### Docker
+7. **Run the Celery beat process:**
+    ```bash
+    celery -A app.worker beat --loglevel=info
+    ```
 
-1. **Build the image:**
-   ```bash
-   docker build -t news-api .
-   ```
+7. **Start the FastAPI application:**
+    ```bash
+    uvicorn app.main:app --reload
+    ```
 
-2. **Run the container:**
-   ```bash
-   docker run -p 8000:8000 --name news-api news-api
-   ```
-
-3. **Stop the container:**
-   ```bash
-   docker stop news-api
-   ```
-
-4. **Restart the container:**
-   ```bash
-   docker start -a news-api
-   ```
 
 ## API Endpoints
 
