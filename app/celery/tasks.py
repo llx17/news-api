@@ -1,5 +1,5 @@
 from app.celery.app import celery
-from app.db import SessionLocal
+from app.db.session import SessionLocal
 from app.services.fetch_news import fetch_news
 from app.services.crud import create_article
 

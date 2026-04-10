@@ -43,3 +43,6 @@ logs/
 
 # Docker
 *.env.docker
+
+# Celery Beat files
+celerybeat*

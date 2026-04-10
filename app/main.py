@@ -9,7 +9,7 @@ from app.services.crud import get_articles
 from app.schemas.article_response import ArticleResponse
 from contextlib import asynccontextmanager
 from app.models.article import Article
-
+from app.celery import tasks
 
 setup_logging()
 logger = logging.getLogger(__name__)

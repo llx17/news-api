@@ -63,12 +63,12 @@ A FastAPI-based REST API for fetching and managing news articles. The applicatio
 
 6. **Run the Celery worker process:**
     ```bash
-    celery -A app.worker worker --loglevel=info
+    celery -A app.celery.app worker --pool=solo --loglevel=info
     ```
 
 7. **Run the Celery beat process:**
     ```bash
-    celery -A app.worker beat --loglevel=info
+    celery -A app.celery.app beat --loglevel=info
     ```
 
 7. **Start the FastAPI application:**
