@@ -6,18 +6,18 @@ A FastAPI-based REST API for fetching and managing news articles. The applicatio
 
 - **Health Check Endpoint** - Monitor API status at `/health`
 - **FastAPI Framework** - Modern, fast web framework with automatic API documentation
-- **Async Task Queue** - Celery integration with Redis for background tasks
+- **Task Scheduling** - Celery integration with Redis for background tasks
 - **Database Support** - SQLAlchemy ORM with MySQL support
 
 ## Tech Stack
 
-- **FastAPI** 0.115.6 - Web framework
-- **Uvicorn** 0.35.0 - ASGI server
-- **Celery** 5.4.0 - Distributed task queue
-- **Redis** 5.2.1 - Message broker
-- **SQLAlchemy** 2.0.36 - ORM
-- **PyMySQL** 1.1.1 - MySQL driver
-- **python-dotenv** 1.0.1 - Environment configuration
+- **FastAPI** - Web framework
+- **Uvicorn** - ASGI server
+- **Celery** - Distributed task queue
+- **Redis** - Message broker
+- **SQLAlchemy** - ORM
+- **PyMySQL** - MySQL driver
+- **python-dotenv** - Environment configuration
 
 ## Prerequisites
 

@@ -2,7 +2,6 @@ import logging
 from sqlalchemy.orm import Session
 from app.models.article import Article
 
-# Use a structured logger name
 logger = logging.getLogger(__name__)
 
 def create_article(db: Session, article_data: dict):

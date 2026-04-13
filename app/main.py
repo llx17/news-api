@@ -9,7 +9,7 @@ from app.services.crud import get_articles
 from app.schemas.article_response import ArticleResponse
 from contextlib import asynccontextmanager
 from app.models.article import Article
-from app.celery import tasks
+from app.celery.tasks import delete_ids_div_5
 
 setup_logging()
 logger = logging.getLogger(__name__)
@@ -17,10 +17,11 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    print("Starting application...")
+    logger.info("Starting application...")
     Base.metadata.create_all(bind=engine)
     logger.info("Database tables created/verified successfully.")
     yield
+    engine.dispose()
     logger.info("Shutting down application...")
 
 app = FastAPI(
@@ -32,7 +33,6 @@ app = FastAPI(
 @app.get("/health")
 def health():
     return {"message": "News Fetcher API is running"}
-
 
 @app.get("/articles", response_model=list[ArticleResponse])
 def list_articles(db: Session = Depends(get_db)):
