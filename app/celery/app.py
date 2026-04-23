@@ -12,11 +12,7 @@ celery.conf.beat_schedule = {
     "fetch-news-every-minute": {
         "task": "app.celery.tasks.fetch_and_store_news",
         "schedule": 60.0,
-    },
-    "delete-news-every-minute": {
-        "task": "app.celery.tasks.delete_ids_div_5",
-        "schedule": 60.0,
-    },
+    }
 }
 
 celery.conf.timezone = "Asia/Kolkata"

@@ -17,18 +17,3 @@ def fetch_and_store_news():
         return f"Stored {len(articles)} articles"
     finally:
         db.close()
-
-@celery.task
-def delete_ids_div_5():
-    db = SessionLocal()
-    try:
-        from app.models.article import Article
-        rows = db.query(Article).filter(Article.id % 5 == 0)
-        count = rows.count()
-        rows.delete(synchronize_session=False)
-        db.commit()
-        return f"{count} articles deleted."
-    except Exception as e:
-        db.rollback()
-    finally:
-        db.close()
